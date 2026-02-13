@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Account / 删除账号</title>
+  <style>
+    * { 
+      box-sizing: border-box; 
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      color: #1d1d1f;
+      background: #f5f5f7;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 顶部轻微阴影的卡片容器 */
+    .container {
+      max-width: 520px;
+      width: 100%;
+      margin: 40px auto;
+      padding: 32px 24px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .container:hover {
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 { 
+      font-size: 1.5rem; 
+      margin: 0 0 16px; 
+      color: #1d1d1f;
+      font-weight: 600;
+    }
+
+    .description { 
+      color: #6e6e73; 
+      margin-bottom: 24px; 
+      font-size: 0.95rem; 
+      line-height: 1.6;
+    }
+
+    label { 
+      display: block; 
+      margin-bottom: 8px; 
+      font-size: 0.9rem; 
+      color: #3a3a3c;
+      font-weight: 500;
+    }
+
+    /* 优化表单控件样式 */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    input[type="email"], textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #e5e5e7;
+      border-radius: 12px;
+      font-size: 1rem;
+      background: #fbfbfb;
+      transition: all 0.2s ease;
+      color: #1d1d1f;
+    }
+
+    input[type="email"] {
+      height: 50px;
+    }
+
+    textarea { 
+      min-height: 120px; 
+      resize: vertical; 
+      line-height: 1.5;
+    }
+
+    input:focus, textarea:focus { 
+      outline: none; 
+      border-color: #007AFF;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.1);
+    }
+
+    /* 优化按钮样式 */
+    button {
+      width: 100%;
+      padding: 16px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      background: #007AFF;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-top: 8px;
+    }
+
+    button:hover:not(:disabled) { 
+      background: #0066dd;
+      transform: translateY(-1px);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    button:disabled { 
+      background: #999; 
+      cursor: not-allowed; 
+      opacity: 0.8;
+    }
+
+    /* 消息提示框优化 */
+    .msg { 
+      margin-top: 20px; 
+      padding: 16px; 
+      border-radius: 12px; 
+      font-size: 0.95rem; 
+      line-height: 1.6;
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg.success { 
+      background: #e8f5e9; 
+      color: #2e7d32;
+      border: 1px solid #c8e6c9;
+    }
+
+    .msg.error { 
+      background: #ffebee; 
+      color: #c62828;
+      border: 1px solid #ffcdd2;
+    }
+
+    /* 语言切换导航优化 */
+    .lang-nav { 
+      margin-bottom: 24px; 
+      font-size: 0.85rem; 
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .lang-nav a { 
+      color: #007AFF; 
+      text-decoration: none; 
+      padding: 4px 0;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .lang-nav a:hover { 
+      color: #0066dd;
+    }
+
+    .lang-nav a[style*="font-weight: bold"] {
+      color: #1d1d1f;
+    }
+
+    .lang-nav a[style*="font-weight: bold"]::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #007AFF;
+      border-radius: 1px;
+    }
+
+    /* 响应式适配 */
+    @media (max-width: 600px) {
+      .container {
+        margin: 20px 16px;
+        padding: 24px 20px;
+      }
+
+      h1 {
+        font-size: 1.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="lang-nav" id="langNav"></div>
+    <h1 id="title">Delete Account</h1>
+    <p class="description" id="description"></p>
+    <form id="form">
+      <div class="form-group">
+        <label id="labelEmail"></label>
+        <input type="email" id="email" required placeholder="" autocomplete="email" />
+      </div>
+      <div class="form-group">
+        <label id="labelReason"></label>
+        <textarea id="reason" maxlength="500" placeholder=""></textarea>
+      </div>
+      <button type="submit" id="submitBtn"></button>
+    </form>
+    <div id="resultMsg" class="msg"></div>
+  </div>
+
+  <script>
+(function () {
+  var API_PATH = '/app-api/system/feedback/v1/delete-account-request';
+
+  var translations = {
+    zh: {
+      title: '删除账号',
+      description: '提交后，我们将通过客服为您处理账号注销，请耐心等待联系。',
+      labelEmail: '账号（邮箱）',
+      emailPlaceholder: '请输入您的注册邮箱',
+      labelReason: '注销原因（选填）',
+      reasonPlaceholder: '可选填写原因，便于我们改进服务',
+      submit: '提交申请',
+      submitSuccess: '我们已收到您的申请，会尽快与您联系处理。',
+      emailRequired: '请填写账号（邮箱）',
+      requestFailed: '提交失败，请稍后重试。',
+      sending: '提交中…',
+      langName: '中文'
+    },
+    en: {
+      title: 'Delete Account',
+      description: 'After you submit, we will process your account deletion through customer service. Please wait for our contact.',
+      labelEmail: 'Account (email)',
+      emailPlaceholder: 'Enter your registered email',
+      labelReason: 'Reason (optional)',
+      reasonPlaceholder: 'Optional, helps us improve',
+      submit: 'Submit Request',
+      submitSuccess: 'We have received your request and will contact you as soon as possible.',
+      emailRequired: 'Please enter your email',
+      requestFailed: 'Submission failed. Please try again later.',
+      sending: 'Submitting…',
+      langName: 'English'
+    },
+    de: {
+      title: 'Konto löschen',
+      description: 'Nach dem Absenden bearbeiten wir Ihre Kontolöschung per Support. Bitte warten Sie auf unsere Kontaktaufnahme.',
+      labelEmail: 'Konto (E-Mail)',
+      emailPlaceholder: 'Ihre registrierte E-Mail eingeben',
+      labelReason: 'Grund (optional)',
+      reasonPlaceholder: 'Optional, hilft uns bei der Verbesserung',
+      submit: 'Antrag senden',
+      submitSuccess: 'Wir haben Ihre Anfrage erhalten und werden uns schnellstmöglich bei Ihnen melden.',
+      emailRequired: 'Bitte E-Mail eingeben',
+      requestFailed: 'Übermittlung fehlgeschlagen. Bitte später erneut versuchen.',
+      sending: 'Wird gesendet…',
+      langName: 'Deutsch'
+    },
+    es: {
+      title: 'Eliminar cuenta',
+      description: 'Tras enviar, procesaremos la baja por atención al cliente. Espere nuestro contacto.',
+      labelEmail: 'Cuenta (email)',
+      emailPlaceholder: 'Ingrese su email registrado',
+      labelReason: 'Motivo (opcional)',
+      reasonPlaceholder: 'Opcional, nos ayuda a mejorar',
+      submit: 'Enviar solicitud',
+      submitSuccess: 'Hemos recibido su solicitud y nos pondremos en contacto con usted lo antes posible.',
+      emailRequired: 'Por favor ingrese su email',
+      requestFailed: 'Envío fallido. Intente de nuevo más tarde.',
+      sending: 'Enviando…',
+      langName: 'Español'
+    },
+    fr: {
+      title: 'Supprimer le compte',
+      description: 'Après envoi, nous traiterons la suppression via le support. Veuillez attendre notre contact.',
+      labelEmail: 'Compte (e-mail)',
+      emailPlaceholder: 'Entrez votre e-mail enregistré',
+      labelReason: 'Raison (optionnel)',
+      reasonPlaceholder: 'Optionnel, nous aide à nous améliorer',
+      submit: 'Soumettre la demande',
+      submitSuccess: 'Nous avons bien reçu votre demande et vous contacterons dans les plus brefs délais.',
+      emailRequired: 'Veuillez entrer votre e-mail',
+      requestFailed: 'Échec de l’envoi. Veuillez réessayer plus tard.',
+      sending: 'Envoi en cours…',
+      langName: 'Français'
+    },
+    it: {
+      title: 'Elimina account',
+      description: "Dopo l'invio elaboreremo la cancellazione tramite assistenza. Attendi il nostro contatto.",
+      labelEmail: 'Account (email)',
+      emailPlaceholder: 'Inserisci la tua email registrata',
+      labelReason: 'Motivo (opzionale)',
+      reasonPlaceholder: 'Opzionale, ci aiuta a migliorare',
+      submit: 'Invia richiesta',
+      submitSuccess: "Abbiamo ricevuto la tua richiesta e ti contatteremo al più presto.",
+      emailRequired: 'Inserisci la tua email',
+      requestFailed: 'Invio fallito. Riprova più tardi.',
+      sending: 'Invio in corso…',
+      langName: 'Italiano'
+    },
+    ja: {
+      title: 'アカウント削除',
+      description: '送信後、サポートがアカウント削除を処理します。ご連絡をお待ちください。',
+      labelEmail: 'アカウント（メール）',
+      emailPlaceholder: '登録メールアドレスを入力',
+      labelReason: '理由（任意）',
+      reasonPlaceholder: '任意。サービス改善に役立ちます',
+      submit: '申請する',
+      submitSuccess: 'ご申請を受け付けました。折り返しご連絡いたします。',
+      emailRequired: 'メールアドレスを入力してください',
+      requestFailed: '送信に失敗しました。しばらくしてから再試行してください。',
+      sending: '送信中…',
+      langName: '日本語'
+    }
+  };
+
+  function getLang() {
+    var params = new URLSearchParams(window.location.search);
+    var langParam = params.get('lang');
+    if (langParam && translations[langParam]) return langParam;
+    var browser = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+    if (browser.startsWith('zh')) return 'zh';
+    if (browser.startsWith('ja')) return 'ja';
+    if (browser.startsWith('de')) return 'de';
+    if (browser.startsWith('es')) return 'es';
+    if (browser.startsWith('fr')) return 'fr';
+    if (browser.startsWith('it')) return 'it';
+    return 'en';
+  }
+
+  function getBaseUrl() {
+    var params = new URLSearchParams(window.location.search);
+    return (params.get('baseUrl') || 'https://api.opove.com').replace(/\/$/, '');
+  }
+
+  function setLang(lang) {
+    window.__lang = lang;
+    window.__baseUrl = getBaseUrl();
+    var t = translations[lang] || translations.en;
+    document.getElementById('title').textContent = t.title;
+    document.getElementById('description').textContent = t.description;
+    document.getElementById('labelEmail').textContent = t.labelEmail;
+    document.getElementById('email').placeholder = t.emailPlaceholder;
+    document.getElementById('labelReason').textContent = t.labelReason;
+    document.getElementById('reason').placeholder = t.reasonPlaceholder;
+    document.getElementById('submitBtn').textContent = t.submit;
+
+    var nav = document.getElementById('langNav');
+    nav.innerHTML = '';
+    Object.keys(translations).forEach(function (code) {
+      var a = document.createElement('a');
+      a.href = '?lang=' + code + (window.__baseUrl && window.__baseUrl !== 'https://api.opove.com' ? '&baseUrl=' + encodeURIComponent(window.__baseUrl) : '');
+      a.textContent = translations[code].langName;
+      if (code === lang) a.style.fontWeight = 'bold';
+      nav.appendChild(a);
+    });
+  }
+
+  function showResult(className, text) {
+    var el = document.getElementById('resultMsg');
+    el.className = 'msg ' + className;
+    el.textContent = text;
+    el.style.display = 'block';
+  }
+
+  function hideResult() {
+    document.getElementById('resultMsg').style.display = 'none';
+  }
+
+  var lang = getLang();
+  setLang(lang);
+
+  document.getElementById('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var emailEl = document.getElementById('email');
+    var reasonEl = document.getElementById('reason');
+    var email = emailEl.value.trim();
+    var t = translations[window.__lang] || translations.en;
+    if (!email) {
+      showResult('error', t.emailRequired);
+      return;
+    }
+    var btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = t.sending;
+    hideResult();
+
+    var url = window.__baseUrl + API_PATH;
+    var body = { email: email, reason: reasonEl.value.trim() || undefined };
+
+    fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' ,'X-Client-Id':'1'},
+      body: JSON.stringify(body)
+    })
+      .then(function (res) { return res.json().then(function (data) { return { status: res.status, data: data }; }); })
+      .then(function (r) {
+        if (r.status === 200 && r.data && r.data.code === 0) {
+          showResult('success', t.submitSuccess);
+          document.getElementById('form').style.display = 'none';
+        } else {
+          showResult('error', (r.data && r.data.msg) ? r.data.msg : t.requestFailed);
+        }
+      })
+      .catch(function () {
+        showResult('error', t.requestFailed);
+      })
+      .then(function () {
+        btn.disabled = false;
+        btn.textContent = t.submit;
+      });
+  });
+})();
+  </script>
+</body>
+</html>Deletion Request
